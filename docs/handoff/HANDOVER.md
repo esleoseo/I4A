@@ -27,9 +27,9 @@ docs/handoff/STATUS.md 가 없으면 HANDOVER.md (c)절로 만들고, 사용자�
 
 - 대기 중. 마지막 커밋 `6c08713`, 커밋 안 된 변경 없음(옛 세션 보고).
 - 열린 요청은 없다.
-- 답을 기다리는 것: Xcode 업로드 오류("Fetching DVTActor... timed out") 해결 안내 뒤, 사용자의 재시도 결과.
+- 열린 지원 건 1개(Xcode 업로드 관련). 자세한 내용은 사용자에게 묻는다.
 - 보류: 스토리 편집기는 사용자가 건드리지 말자고 해서 손대지 않는다.
-- 안내만 한 것: 저장소를 비공개로 바꿔도 된다. 바꾸면 사용자 Mac의 `git pull`에 GitHub 인증이 필요하다.
+- 저장소 공개 범위 변경은 사용자 결정이다.
 - 사용자는 한 명이라 여러 사용자 관리는 필요 없다.
 
 새 세션이 꼭 알아야 할 것:
@@ -52,9 +52,9 @@ docs/handoff/STATUS.md 가 없으면 HANDOVER.md (c)절로 만들고, 사용자�
 
 | 이름 | 쓰는 곳 | 지금 위치 | 새 위치 |
 |---|---|---|---|
-| `ADMIN_TOKEN` | 관리자 서버 | Cloudflare Worker 비밀 | 그대로. 이름·위치만 비공개 보관소 목록에 |
+| `ADMIN_TOKEN` | 관리자 서버 | Cloudflare Worker 비밀 | 그대로 |
 | `admin/.dev.vars` | 로컬 시험용 `ADMIN_TOKEN` | 로컬(깃 제외) | 필요할 때 임의 값으로 만든다 |
-| `I4A/Config/Local.xcconfig` | 서명 Team, 번들 ID, 관리자 서버 주소, 버전 | 사용자 Mac(깃 제외) | 비공개 보관소에 암호화 사본 |
+| `I4A/Config/Local.xcconfig` | 서명 Team, 번들 ID, 관리자 서버 주소, 버전 | 사용자 Mac(깃 제외) | 사용자 Mac(깃 제외). 사본은 저장소 밖에서 따로 관리 |
 
 - 외부 서비스: Apple Developer·App Store Connect(사용자 Mac의 Xcode 계정), Cloudflare(사용자 Mac의 wrangler).
 - 이 프로젝트가 쓰는 Claude 클라우드 환경 변수는 없다.
@@ -85,5 +85,4 @@ docs/handoff/STATUS.md 가 없으면 HANDOVER.md (c)절로 만들고, 사용자�
 
 ## 미확인
 
-- Xcode 업로드 오류를 사용자가 재시도해 해결했는지.
-- 저장소를 비공개로 바꿀지.
+- 열린 지원 건(Xcode 업로드 관련)의 현재 상태.
