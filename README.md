@@ -73,7 +73,7 @@ bash scripts/mac-update.sh
 > 이 스크립트가 들어오기 전 버전에서 처음 업데이트할 때는 스크립트가 아직 내 컴퓨터에 없습니다. 이때만 아래처럼 최신 스크립트를 받아서 실행하세요.
 >
 > ```bash
-> cd ~/Documents/works/I4A && git fetch origin && git show origin/claude/i4a-instagram-app-8vytm3:scripts/mac-update.sh | bash
+> cd ~/Documents/works/I4A && git fetch origin && git show origin/main:scripts/mac-update.sh | bash
 > ```
 
 > 팁: 효과를 보려면 원래 인스타그램 앱은 지우거나 스크린타임으로 막아 두세요.
