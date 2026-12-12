@@ -7,7 +7,7 @@
 
 - 인스타그램을 릴스 없이, 하루 정해진 시간만 쓰게 하는 iOS 앱(SwiftUI + WKWebView). 기능과 설계는 `README.md`.
 - 관리자 페이지·API는 Cloudflare Worker(`admin/worker.js`, Durable Object). 설정법은 `admin/README.md`.
-- 작업 규칙은 `CLAUDE.md`: CI는 허락받고만, 허락받지 않은 push는 커밋 메시지에 `[skip ci]`, Swift 문자열 안의 JS 백슬래시 규칙, 세션 안에서 하는 검사 목록.
+- 작업 규칙은 `CLAUDE.md`: CI는 허락받고만(수동 실행 전용), 커밋 메시지에는 계속 `[skip ci]`, Swift 문자열 안의 JS 백슬래시 규칙, 세션 안에서 하는 검사 목록.
 
 ## (b) 세션 구조
 
@@ -41,12 +41,13 @@ docs/handoff/STATUS.md 가 없으면 HANDOVER.md (c)절로 만들고, 사용자�
 
 | 무엇 | 지금 |
 |---|---|
-| 기본 브랜치 | `claude/i4a-instagram-app-8vytm3` (브랜치는 이것 하나) |
-| CI | `.github/workflows/ci.yml`이 모든 push와 PR에서 macOS로 돈다. 허락 없이는 `[skip ci]` |
+| 기본 브랜치 | `main` (2026-12-13에 바꿈). 옛 기본 브랜치 `claude/i4a-instagram-app-8vytm3`는 지우지 않고 `main`과 같은 커밋으로 맞춰 두었다 |
+| CI | `.github/workflows/ci.yml`은 수동 실행(workflow_dispatch) 전용. push와 PR로는 돌지 않는다. 실행은 사용자 허락을 받고만 |
 | 앱 배포 | 사용자 Mac의 Xcode |
 | 관리자 서버 | 사용자 Mac에서 `wrangler deploy` |
 
-- **계획(아직 안 함)**: 기본 브랜치를 `main`으로 바꾸고, CI를 push마다가 아니라 수동 실행으로 바꾼다. 바꿀 때는 `README.md`의 첫 업데이트 명령(브랜치 이름이 들어 있음)과 사용자 Mac 클론의 추적 브랜치도 함께 맞춰야 `scripts/mac-update.sh`의 `git pull`이 계속 된다.
+- **2026-12-13 완료**: 기본 브랜치를 `main`으로, CI를 수동 실행 전용으로 바꿨다. `README.md`의 첫 업데이트 명령도 `origin/main`으로 고쳤다.
+- 사용자 Mac 클론은 아직 옛 브랜치를 추적할 수 있다. 옛 브랜치는 이번에 `main`과 같은 커밋으로 맞췄지만 앞으로는 `main`만 갱신된다. `scripts/mac-update.sh`의 `git pull`이 계속 최신을 받으려면 Mac 클론을 `main`으로 바꾼다: `git fetch origin && git switch main`(로컬 `main`이 없으면 이 명령이 `origin/main`을 추적하는 `main`을 만든다).
 
 ## (e) 외부 서비스와 자격 증명 (이름만)
 
@@ -76,8 +77,7 @@ docs/handoff/STATUS.md 가 없으면 HANDOVER.md (c)절로 만들고, 사용자�
 ## 다음 정리 (이번에는 바꾸지 않은 것)
 
 1. JS 검사 도구를 저장소(예: `tests/js`)에 넣기.
-2. 기본 브랜치를 `main`으로, CI를 수동 실행으로(사용자 승인 뒤, (d) 참고).
-3. Swift 컴파일 확인이 CI에만 기대는 문제. CI를 돌릴 때마다 사용자 허락이 필요하다.
+2. Swift 컴파일 확인이 CI에만 기대는 문제. CI를 돌릴 때마다 사용자 허락이 필요하다.
 
 ## 바뀔 링크
 
