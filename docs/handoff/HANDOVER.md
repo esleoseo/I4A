@@ -3,6 +3,11 @@
 새 Claude 세션이 이 저장소를 처음 열 때 읽는 문서다. 예전 대화는 넘어오지 않는다. 이 문서와 `CLAUDE.md`, `README.md`, `admin/README.md`로 이어받는다.
 이 저장소는 공개다. 비밀 값, 개인 설정 값, 내부 계정 정보는 여기에 적지 않는다.
 
+> **2026-12-13 개정: 새 계정의 로컬 기기는 새 Windows PC. Mac은 Xcode 작업만.**
+> - iOS 앱 일(Xcode 빌드, 서명, 기기 설치, App Store Connect 업로드, `scripts/mac-update.sh`, `scripts/bump-build.sh`)은 Mac에서, 필요할 때만 한다.
+> - 관리자 서버(`admin/`, Cloudflare Worker)는 Windows PC에서 배포할 수 있다: `npx wrangler login`(브라우저에서 한 번 승인) 뒤 `wrangler deploy`.
+> - 비밀 값은 사용자의 기기에 있는 비공개 설정에서 꺼내 쓴다. 세션 환경에 비밀을 넣거나 사용자가 붙여넣는 단계는 없다.
+
 ## (a) 이 프로젝트
 
 - 인스타그램을 릴스 없이, 하루 정해진 시간만 쓰게 하는 iOS 앱(SwiftUI + WKWebView). 기능과 설계는 `README.md`.
@@ -13,7 +18,8 @@
 
 - 지금 진행 중인 일이 없어 상시 세션을 두지 않는다.
 - 일이 생기면 클라우드에 `I4A · HEAD`를 만들고 아래 지시문으로 시작한다. 끝나면 보관한다.
-- Xcode 빌드, 서명, 기기 설치, App Store Connect 업로드, 관리자 서버 배포(`wrangler deploy`)는 사용자가 자기 Mac에서 한다.
+- Xcode 빌드, 서명, 기기 설치, App Store Connect 업로드는 사용자가 Mac에서 한다(필요할 때만).
+- 관리자 서버 배포(`admin/`에서 `npx wrangler deploy`)는 Windows PC에서 한다. Windows 작업 폴더는 `%USERPROFILE%\works\I4A`, 셸 스크립트는 Git Bash로 돌린다.
 
 ### `I4A · HEAD` 첫 지시문 (그대로 붙여넣기)
 
@@ -41,10 +47,11 @@ docs/handoff/STATUS.md 가 없으면 HANDOVER.md (c)절로 만들고, 사용자�
 
 | 무엇 | 지금 |
 |---|---|
-| 기본 브랜치 | `main` (2026-12-13에 바꿈). 옛 기본 브랜치 `claude/i4a-instagram-app-8vytm3`는 지우지 않고 `main`과 같은 커밋으로 맞춰 두었다 |
+| 기본 브랜치 | `main` (2026-12-13에 바꿈). 옛 기본 브랜치 `claude/i4a-instagram-app-8vytm3`는 지우지 않고 `main`과 같은 커밋으로 빨리 감기해 두었다(별칭) |
+| 원격 브랜치 (2026-12-13) | `main`, `claude/i4a-instagram-app-8vytm3`(옛 기본, `main`과 같음), `claude/main-default-2026-12`(PR #2, 스쿼시 병합됨, 남아 있음: 정리 대상) |
 | CI | `.github/workflows/ci.yml`은 수동 실행(workflow_dispatch) 전용. push와 PR로는 돌지 않는다. 실행은 사용자 허락을 받고만 |
-| 앱 배포 | 사용자 Mac의 Xcode |
-| 관리자 서버 | 사용자 Mac에서 `wrangler deploy` |
+| 앱 배포 | 사용자 Mac의 Xcode (필요할 때만) |
+| 관리자 서버 | Windows PC에서 `npx wrangler login` 뒤 `admin/`에서 `npx wrangler deploy` |
 
 - **2026-12-13 완료**: 기본 브랜치를 `main`으로, CI를 수동 실행 전용으로 바꿨다. `README.md`의 첫 업데이트 명령도 `origin/main`으로 고쳤다.
 - 사용자 Mac 클론은 아직 옛 브랜치를 추적할 수 있다. 옛 브랜치는 이번에 `main`과 같은 커밋으로 맞췄지만 앞으로는 `main`만 갱신된다. `scripts/mac-update.sh`의 `git pull`이 계속 최신을 받으려면 Mac 클론을 `main`으로 바꾼다: `git fetch origin && git switch main`(로컬 `main`이 없으면 이 명령이 `origin/main`을 추적하는 `main`을 만든다).
@@ -54,10 +61,10 @@ docs/handoff/STATUS.md 가 없으면 HANDOVER.md (c)절로 만들고, 사용자�
 | 이름 | 쓰는 곳 | 지금 위치 | 새 위치 |
 |---|---|---|---|
 | `ADMIN_TOKEN` | 관리자 서버 | Cloudflare Worker 비밀 | 그대로 |
-| `admin/.dev.vars` | 로컬 시험용 `ADMIN_TOKEN` | 로컬(깃 제외) | 필요할 때 임의 값으로 만든다 |
-| `I4A/Config/Local.xcconfig` | 서명 Team, 번들 ID, 관리자 서버 주소, 버전 | 사용자 Mac(깃 제외) | 사용자 Mac(깃 제외). 사본은 저장소 밖에서 따로 관리 |
+| `admin/.dev.vars` | 로컬 시험용 `ADMIN_TOKEN` | 로컬(깃 제외) | 필요할 때 임의 값으로 만들거나 사용자의 기기에 있는 비공개 설정에서 꺼낸다 |
+| `I4A/Config/Local.xcconfig` | 서명 Team, 번들 ID, 관리자 서버 주소, 버전 | 사용자 Mac(깃 제외) | 사용자 Mac(깃 제외). 사본은 사용자의 기기에 있는 비공개 설정 |
 
-- 외부 서비스: Apple Developer·App Store Connect(사용자 Mac의 Xcode 계정), Cloudflare(사용자 Mac의 wrangler).
+- 외부 서비스: Apple Developer·App Store Connect(사용자 Mac의 Xcode 계정), Cloudflare(Windows PC의 wrangler, `wrangler login`).
 - 이 프로젝트가 쓰는 Claude 클라우드 환경 변수는 없다.
 
 ## (f) 예약 작업
